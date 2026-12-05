@@ -23,3 +23,19 @@ print(percentage, missing_ingredients)
 
 """
 
+def check_ingredient_match(recipe, inventory):
+    percentage = 0
+    missing_ingredients = []
+    count = 0
+
+    for item in recipe:
+        if item in inventory:
+            count += 1
+        else:
+            missing_ingredients.append(item)
+
+    total_percentage = len(recipe)
+    ratio = count / total_percentage
+    percentage = ratio * 100
+
+    return (percentage, missing_ingredients)
