@@ -14,6 +14,8 @@ def swap_shelf_ends(items):
     if len(items) < 2:
         return items
 
+    temp = items[0]
     items[0] = items[-1]
-    items[-1] = items[0]
+    items[-1] = temp
+    
     return items
