@@ -18,3 +18,15 @@ If a key exists in both dictionaries, the value from the second dictionary shoul
 
 """
 
+def merge(dict1, dict2):
+    merged_dicts = {}
+
+    for item in dict1:
+        val1 = dict1[item]
+        merged_dicts[item] = val1
+
+    for item in dict2:
+        val2 = dict2[item]
+        merged_dicts[item] = val2
+
+    return merged_dicts
