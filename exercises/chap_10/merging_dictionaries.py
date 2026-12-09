@@ -30,3 +30,16 @@ def merge(dict1, dict2):
         merged_dicts[item] = val2
 
     return merged_dicts
+
+Or
+
+def merge(dict1, dict2):
+    merged_dicts = {}
+
+    for item in dict1:
+        merged_dicts[item] = dict1[item]
+        
+    for item in dict2:
+        merged_dicts[item] = dict2[item]
+
+    return merged_dicts
