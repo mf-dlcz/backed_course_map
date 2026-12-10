@@ -23,3 +23,19 @@ Either tally may be empty. The order of rooms in the result doesn't matter.
 
 """
 
+def combine_bookings(first_tally, second_tally):
+    combined_tallies = {}
+
+    for room in first_tally:
+        if room in second_tally:
+            combined_tallies[room] = first_tally[room]
+            combined_tallies[room] += second_tally[room]
+        
+        elif room not in second_tally:
+            combined_tallies[room] = first_tally[room]
+
+    for room in second_tally:
+        if room not in first_tally:
+            combined_tallies[room] = second_tally[room]
+
+    return combined_tallies
