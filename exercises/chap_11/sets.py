@@ -23,7 +23,20 @@ Set conversion:
 - It makes no sense to learn a spell twice! Once it's learned, it's learned forever.
 
 """
+#first solution
 
 def remove_duplicates(spells):
     spell_set = set(spells)
     return list(spell_set)
+
+# second solution
+
+def remove_duplicates(spells):
+    unseen_spells = set()
+    unique_spells = list()
+
+    for spell in spells:
+        if spell not in unseen_spells:
+            unseen_spells.add(spell)
+            unique_spells.append(spell)
+    return unique_spells
