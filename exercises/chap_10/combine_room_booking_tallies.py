@@ -27,12 +27,21 @@ def combine_bookings(first_tally, second_tally):
     combined_tallies = {}
 
     for room in first_tally:
+        # keys match in both lists
         if room in second_tally:
+            # Add value of first_tally to combined_tallies
             combined_tallies[room] = first_tally[room]
+            # Add value of second_tally to combined_tallies 
+            # Total value 4 + 2 = 6 
             combined_tallies[room] += second_tally[room]
-        
+
+        # first_tally key does not match second_tally key
         elif room not in second_tally:
+            #Add first_tally key to combined_tallies
             combined_tallies[room] = first_tally[room]
+        
+        elif first_tally[room] == 0 or second_tally[room] == 0:
+            break
 
     for room in second_tally:
         if room not in first_tally:
