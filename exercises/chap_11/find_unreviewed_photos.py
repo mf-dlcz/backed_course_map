@@ -18,7 +18,10 @@ return {"fern", "oak"}. The order doesn't matter.
 """
 
 def find_unreviewed_photos(uploaded, reviewed):
+    # turned both lists into sets
     upload = set(uploaded)
     review = set(reviewed)
 
+    # used set subtraction to find the names that appear
+    # in upload but not review
     return upload - review
