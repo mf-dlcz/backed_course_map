@@ -22,3 +22,14 @@ def find_missing_ids(first_ids, second_ids):
             # Adding ids to all_ids
             all_ids.add(id)
     return all_ids
+
+
+# 2nd solution
+
+def find_missing_ids(first_ids, second_ids):
+    # Turns first_ids & second_ids lists to sets
+    set1 = set(first_ids)
+    set2 = set(second_ids)
+
+    # subtracts set1 from set2
+    return set1 - set2
