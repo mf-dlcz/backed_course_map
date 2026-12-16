@@ -31,3 +31,14 @@ Pulse doesn't qualify because it was played on three stages.
 
 """
 
+def single_stage_songs(stage_logs):
+    single_stage = set()
+
+    for stage in stage_logs:
+        for song in stage:
+            if song in single_stage:
+                single_stage.remove(song)
+            else:
+                single_stage.add(song)
+
+    return single_stage
