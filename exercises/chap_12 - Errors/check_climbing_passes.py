@@ -27,6 +27,12 @@ Calling price_passes(7) directly raises the exception instead of returning a str
 
 def price_passes(count):
     total = count * 12
-    if count < 6:
-        return total
-    raise Exception("Choose 1 to 6 passes")
+    if count > 6 or count < 1:
+        raise ValueError("Choose 1 to 6 passes")
+    return total
+
+def quote_passes(count):
+    try:
+        return price_passes(count)
+    except ValueError as err:
+        return str(err)
