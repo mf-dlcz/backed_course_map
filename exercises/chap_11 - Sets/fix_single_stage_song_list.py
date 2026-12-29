@@ -38,7 +38,7 @@ def single_stage_songs(stage_logs):
     # looping over each list of stage_logs
     for stage in stage_logs:
         # checking individual songs
-        for song in stage:
+        for song in set(stage):
             if song in single_stage:
                 single_stage.remove(song)
             else:
