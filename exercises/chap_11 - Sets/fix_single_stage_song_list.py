@@ -32,14 +32,14 @@ Pulse doesn't qualify because it was played on three stages.
 """
 
 def single_stage_songs(stage_logs):
-    single_stage = set()
-    duplicates = set()
+    seen = set()
+    shared = set()
 
     for stage in stage_logs:
         for song in set(stage):
-            if song in single_stage:
-                duplicates.add(song)
+            if song in seen:
+                shared.add(song)
             else:
-                single_stage.add(song)
+                seen.add(song)
 
-    return single_stage - duplicates
+    return seen - shared
