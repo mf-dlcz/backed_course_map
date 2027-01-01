@@ -13,3 +13,4 @@ Otherwise, return the remaining gold after the purchase.
 """
 
 def purchase_item(price, gold_available):
+    pass
